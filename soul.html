@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine Proposal 🤍❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+    background: linear-gradient(135deg, #f5f7fa, #dfe9f3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    color: #333;
+    text-align: center;
+}
+
+/* Floating Hearts */
+.heart {
+    position: absolute;
+    bottom: -10px;
+    font-size: 22px;
+    animation: float 6s linear infinite;
+    opacity: 0.8;
+}
+
+@keyframes float {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-110vh); opacity: 0; }
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 40px;
+    border-radius: 25px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+    max-width: 420px;
+}
+
+h1 {
+    color: #444;
+}
+
+button {
+    margin-top: 20px;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 25px;
+    background: #444;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.1);
+    background: #222;
+}
+
+#message {
+    margin-top: 20px;
+    font-size: 18px;
+    min-height: 70px;
+    white-space: pre-line;
+}
+
+.choice-buttons {
+    display: none;
+    margin-top: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background Music -->
+<audio autoplay loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mp3">
+</audio>
+
+<div class="card">
+    <h1>🤍 Happy Valentine's Day❤️‍🔥</h1>
+    <p>Click below…</p>
+    <button onclick="startLove()">Slap me here..!😏</button>
+
+    <div id="message"></div>
+
+    <div class="choice-buttons" id="choices">
+        <button onclick="yesLove()">YES 💍</button>
+        <button onmouseover="moveNo(this)">NO 😢</button>
+    </div>
+</div>
+
+<script>
+// Floating red hearts
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+    heart.style.animationDuration = (Math.random() * 3 + 4) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 7000);
+}, 300);
+
+// Typewriter effect
+function typeWriter(text, i, fnCallback) {
+    if (i < text.length) {
+        document.getElementById("message").innerHTML += text.charAt(i);
+        setTimeout(() => typeWriter(text, i + 1, fnCallback), 40);
+    } else if (fnCallback) {
+        fnCallback();
+    }
+}
+
+function startLove() {
+    let name = prompt("Enter your name 🤍");
+    let msg = `I just wanted to shower my love on U ❤️, ${name || "beautiful soul"} ❤️\n I would Love to Fight for you and fight vth U ❤️`;
+    document.getElementById("message").innerHTML = "";
+    typeWriter(msg, 0, () => {
+        document.getElementById("choices").style.display = "block";
+    });
+}
+
+function yesLove() {
+    document.getElementById("message").innerHTML = "You just made my heart so happy ❤️✨";
+    document.getElementById("choices").style.display = "none";
+}
+
+// Runaway NO button
+function moveNo(btn) {
+    btn.style.position = "absolute";
+    btn.style.top = Math.random() * 80 + "%";
+    btn.style.left = Math.random() * 80 + "%";
+}
+</script>
+
+</body>
+</html>
